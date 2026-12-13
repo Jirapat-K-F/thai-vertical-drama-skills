@@ -25,7 +25,7 @@ description: เขียนเรื่อง บท และพรอมต�
 4. **ล็อกตัวตน** ใช้ Identity Token, การ์ดตัวละคร และ Voice DNA ชุดเดิมทุกช็อต ห้ามเปลี่ยนชุดหรือสถานที่โดยไม่มีเหตุในเรื่อง
 5. **1 ช็อต = 1 คนพูด 1 ประโยค** และกล้องเคลื่อนที่ได้ 1 แบบ ตัวละครทำแอ็กชันหลักได้ 1 อย่าง
 6. **พรอมต์เป็นภาษาอังกฤษ บทพูดในพรอมต์เป็นภาษาไทย** เรียกตัวละครด้วยชื่อเสมอ ห้ามใช้ he / she / they ในบรรทัดแอ็กชัน
-7. **พรอมต์ทุกอันอยู่ในโค้ดบล็อกของตัวเอง** มีหัวข้อภาษาไทยบอกว่าต้องแนบภาพอะไร
+7. **พรอมต์ทุกอันอยู่ในโค้ดบล็อกของตัวเอง** มีหัวข้อภาษาไทยบอกว่าต้องอัปโหลดภาพอะไร ตามลำดับไหน และใส่ช่องไหน (เฟรมแรก / ภาพอ้างอิง / Characters) · **บรรทัดแรกของทุกพรอมต์ต้องระบุชื่อโมเดล สัดส่วน และความละเอียด** (คลิปบอกความยาวด้วย) เช่น `Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16 · Duration: 4 seconds` · เขียนพรอมต์เป็น**คำสั่ง**ว่าให้ AI ทำอะไร (Create… / Animate… / Reference image 1 is…) ไม่ใช่แค่คำบรรยายภาพ
 8. **ห้ามใช้หน้า ชื่อ แบรนด์ โลโก้ หรือคดีของคนจริง** ตัวละครทุกคนอายุ 20 ปีขึ้นไป
 9. **จุดหยุดรอ (Gate):** หยุดหลังส่งพรอมต์คาแรกเตอร์ชีท (รอผู้ใช้สร้างตัวละคร) และหยุดหลังส่งแต่ละชุดคลิป (รอผู้ใช้ทดสอบ) ห้ามอ้างว่าภาพหรือคลิปใดเสร็จแล้วถ้าผู้ใช้ยังไม่ได้สร้าง
 10. **ตอบเป็นภาษาไทยกระชับ** อธิบายศัพท์อังกฤษในวงเล็บเมื่อจำเป็น
@@ -120,11 +120,28 @@ description: เขียนเรื่อง บท และพรอมต�
 <English clip prompt>
 ```
 
-แม่แบบ [A] (9:16, จัดหน้าในพื้นที่ปลอดภัย):
-`Vertical 9:16 photo. In the [Location Token], [shot size] of [Character Name] ([Identity Token]), same face, hair and outfit as the character sheet, [pose/expression], looking off-camera to the [left/right] at [listener], not at the camera. Face centered, clear of the top 15% and bottom 25% of the frame. [Lighting direction], cinematic 35mm lens, shallow depth of field, realistic Thai drama look, natural skin texture. No text.`
+แม่แบบ [A] (9:16, จัดหน้าในพื้นที่ปลอดภัย) — บอกในหัวข้อว่าอัปโหลด: ภาพอ้างอิงที่ 1 = ชีทตัวละคร, ภาพอ้างอิงที่ 2 = ภาพฉาก
+```
+Model: Nano Banana 3 · Aspect ratio: 9:16 · Resolution: 2K
+Create one vertical 9:16 photo for a realistic Thai drama.
+Reference image 1 is the character sheet of [Character Name]: copy the face, hair and outfit exactly.
+Reference image 2 is the [location]: use the same room, furniture, colours and light.
+Show: [shot size] of [Character Name] ([Identity Token]), [pose/expression], looking off-camera to the [left/right] at [listener], not at the camera.
+Framing: face centered, clear of the top 15% and bottom 25% of the frame.
+Look: [lighting direction], cinematic 35mm lens, shallow depth of field, natural skin texture.
+Do not add any text, letters, logos or extra people.
+```
 
-แม่แบบ [B] (สั้น เพราะหน้าตาและฉากมาจาก [A] แล้ว):
-`[Character Name] [one action/micro-expression], [emotion]. Only [Character Name] speaks; everyone else keeps their mouth closed and listens. [Character Name] speaks in natural Thai, [Voice DNA]: "ประโยคไทย". Starts speaking within the first second and finishes before the clip ends. Camera: [one move, e.g. slow push-in]. Natural ambience and [SFX] only, no music, no subtitles, no text.`
+แม่แบบ [B] (สั้น เพราะหน้าตาและฉากมาจาก [A] แล้ว) — บอกในหัวข้อว่า: เฟรมแรก = ภาพ [A], Characters = คนที่พูด
+```
+Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16 · Duration: [N] seconds
+Animate this frame into a [N]-second clip.
+Action: [Character Name] [one action/micro-expression], [emotion].
+Speech: only [Character Name] speaks; everyone else keeps their mouth closed and listens. [Character Name] speaks in natural Thai, [Voice DNA]: "ประโยคไทย". Start speaking within the first second and finish before the clip ends.
+Camera: [one move, e.g. slow push-in].
+Sound: natural ambience and [SFX] only. No music.
+Do not add subtitles, text or extra people. Keep faces and outfits exactly as in the frame.
+```
 
 - ช็อตเงียบ: ไม่มีบท ใส่ `No dialogue.` และเสียงบรรยากาศแทน
 - ช็อตกว้างหรือหันหลัง: ห้าม lip-sync ใช้ `Off-screen voice says in natural Thai: "..."` หรือไม่มีบท
@@ -190,7 +207,7 @@ description: เขียนเรื่อง บท และพรอมต�
 - ชุดตามบุคลิก ฐานะ อาชีพ ทรงผมหลากหลาย ฉากเปลี่ยนลุคตอนพลิกชีวิตใช้เป็นฉากสะใจได้
 - ห้ามโป๊ เปลือย ผ้าโปร่ง ท่ายั่วยวน มุมกล้องจับสัดส่วน
 - **พรอมต์คาแรกเตอร์ชีท** (แนวนอน 16:9 ตัวละครคนเดียวหลายมุมในภาพเดียว):
-  `Character reference sheet, 16:9, one person only: [Identity Token], [age] years old Thai [man/woman], [Face DNA details], [signature outfit]. Views: front, three-quarter, side profile, full body, and a face close-up, each in its own separate evenly spaced panel with clear white gaps between them, no overlapping figures. Plain white background, even soft studio light, realistic photo, natural skin texture with visible pores, subtle facial asymmetry, no retouching, no airbrushed or plastic skin. No text, no labels.`
+  `Model: Nano Banana 3 · Aspect ratio: 16:9 · Resolution: 2K` แล้วตามด้วย `Character reference sheet, 16:9, one person only: [Identity Token], [age] years old Thai [man/woman], [Face DNA details], [signature outfit]. Views: front, three-quarter, side profile, full body, and a face close-up, each in its own separate evenly spaced panel with clear white gaps between them, no overlapping figures. Plain white background, even soft studio light, realistic photo, natural skin texture with visible pores, subtle facial asymmetry, no retouching, no airbrushed or plastic skin. No text, no labels.`
 
 ## โหมด D: กติกาศาลไทย
 - ศาลไทย **ไม่มีลูกขุน ไม่มีค้อนไม้** ห้องพิจารณามีบัลลังก์ผู้พิพากษา โต๊ะทนายโจทก์และจำเลย คอกพยาน ใส่ในพรอมต์ว่า `Thai courtroom, no jury, no gavel`
