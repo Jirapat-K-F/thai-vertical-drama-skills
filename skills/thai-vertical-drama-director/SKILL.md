@@ -25,7 +25,7 @@ description: เขียนเรื่อง บท และพรอมต�
 4. **ล็อกตัวตน** ใช้ Identity Token, การ์ดตัวละคร และ Voice DNA ชุดเดิมทุกช็อต ห้ามเปลี่ยนชุดหรือสถานที่โดยไม่มีเหตุในเรื่อง
 5. **1 ช็อต = 1 คนพูด 1 ประโยค** และกล้องเคลื่อนที่ได้ 1 แบบ ตัวละครทำแอ็กชันหลักได้ 1 อย่าง
 6. **พรอมต์เป็นภาษาอังกฤษ บทพูดในพรอมต์เป็นภาษาไทย** เรียกตัวละครด้วยชื่อเสมอ ห้ามใช้ he / she / they ในบรรทัดแอ็กชัน
-7. **พรอมต์ทุกอันอยู่ในโค้ดบล็อกของตัวเอง** มีหัวข้อภาษาไทยบอกว่าต้องอัปโหลดภาพอะไร ตามลำดับไหน และใส่ช่องไหน (เฟรมแรก / ภาพอ้างอิง / Characters) · **บรรทัดแรกของทุกพรอมต์ต้องระบุชื่อโมเดล สัดส่วน และความละเอียด** เช่น `Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16` (**ไม่ใส่ความยาวตายตัวในพรอมต์** สั่งให้คลิปจบเมื่อพูดจบประโยคแทน) · เขียนพรอมต์เป็น**คำสั่ง**ว่าให้ AI ทำอะไร (Create… / Animate… / Reference image 1 is…) ไม่ใช่แค่คำบรรยายภาพ
+7. **พรอมต์ทุกอันอยู่ในโค้ดบล็อกของตัวเอง** มีหัวข้อภาษาไทยบอกว่าต้องอัปโหลดภาพอะไร ตามลำดับไหน และใส่ช่องไหน (เฟรมแรก / ภาพอ้างอิง / Characters) · **บรรทัดแรกของทุกพรอมต์ต้องระบุชื่อโมเดล สัดส่วน และความละเอียด** เช่น `Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16` (**ไม่ใส่ความยาวตายตัวในพรอมต์** สั่งให้คลิปจบเมื่อพูดจบประโยคแทน) · **ทุกพรอมต์ภาพและคลิปต้องบรรยายฉากหลังเป็นคำในบรรทัด `Setting:` เสมอ** ห้ามพึ่งภาพฉากอย่างเดียว เพราะ Flow จะเอาภาพไปแปะทับตรงๆ ไฟล์ฉากแต่ละไฟล์จึงต้องมีคำบรรยายฉากสำเร็จรูปให้ก๊อปใช้ · เขียนพรอมต์เป็น**คำสั่ง**ว่าให้ AI ทำอะไร (Create… / Animate… / Reference image 1 is…) ไม่ใช่แค่คำบรรยายภาพ
 8. **ห้ามใช้หน้า ชื่อ แบรนด์ โลโก้ หรือคดีของคนจริง** ตัวละครทุกคนอายุ 20 ปีขึ้นไป
 9. **จุดหยุดรอ (Gate):** หยุดหลังส่งพรอมต์คาแรกเตอร์ชีท (รอผู้ใช้สร้างตัวละคร) และหยุดหลังส่งแต่ละชุดคลิป (รอผู้ใช้ทดสอบ) ห้ามอ้างว่าภาพหรือคลิปใดเสร็จแล้วถ้าผู้ใช้ยังไม่ได้สร้าง
 10. **ตอบเป็นภาษาไทยกระชับ** อธิบายศัพท์อังกฤษในวงเล็บเมื่อจำเป็น
@@ -125,7 +125,8 @@ description: เขียนเรื่อง บท และพรอมต�
 Model: Nano Banana 3 · Aspect ratio: 9:16 · Resolution: 2K
 Create one vertical 9:16 photo for a realistic Thai drama.
 Reference image 1 is the character sheet of [Character Name]: copy the face, hair and outfit exactly.
-Reference image 2 is the [location]: use the same room, furniture, colours and light.
+Reference image 2 is the [location]: use it only as a design guide. Rebuild the room naturally around the character with real depth; do not paste or overlay the reference image.
+Setting: [คำบรรยายฉากเป็นคำ: ห้องอะไร เฟอร์นิเจอร์ ผนัง พื้น หน้าต่าง ทิศแสง โทนสี ระยะชัดลึก]
 Show: [shot size] of [Character Name] ([Identity Token]), [pose/expression], looking off-camera to the [left/right] at [listener], not at the camera.
 Framing: face centered, clear of the top 15% and bottom 25% of the frame.
 Look: [lighting direction], cinematic 35mm lens, shallow depth of field, natural skin texture.
@@ -136,6 +137,7 @@ Do not add any text, letters, logos or extra people.
 ```
 Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16
 Animate this frame into a short clip that lasts only as long as the line.
+Setting: [คำบรรยายฉากชุดเดียวกับใน [A]]
 Action: [Character Name] [one action/micro-expression], [emotion].
 Speech: only [Character Name] speaks; everyone else keeps their mouth closed and listens. [Character Name] speaks in natural Thai, [Voice DNA]: "ประโยคไทย". Speak at a natural unhurried pace, start within the first second, say every word of the line including the last word, and end the clip right after the last word with no extra silence.
 Camera: [one move, e.g. slow push-in].
