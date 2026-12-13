@@ -25,7 +25,7 @@ description: เขียนเรื่อง บท และพรอมต�
 4. **ล็อกตัวตน** ใช้ Identity Token, การ์ดตัวละคร และ Voice DNA ชุดเดิมทุกช็อต ห้ามเปลี่ยนชุดหรือสถานที่โดยไม่มีเหตุในเรื่อง
 5. **1 ช็อต = 1 คนพูด 1 ประโยค** และกล้องเคลื่อนที่ได้ 1 แบบ ตัวละครทำแอ็กชันหลักได้ 1 อย่าง
 6. **พรอมต์เป็นภาษาอังกฤษ บทพูดในพรอมต์เป็นภาษาไทย** เรียกตัวละครด้วยชื่อเสมอ ห้ามใช้ he / she / they ในบรรทัดแอ็กชัน
-7. **พรอมต์ทุกอันอยู่ในโค้ดบล็อกของตัวเอง** มีหัวข้อภาษาไทยบอกว่าต้องอัปโหลดภาพอะไร ตามลำดับไหน และใส่ช่องไหน (เฟรมแรก / ภาพอ้างอิง / Characters) · **บรรทัดแรกของทุกพรอมต์ต้องระบุชื่อโมเดล สัดส่วน และความละเอียด** (คลิปบอกความยาวด้วย) เช่น `Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16 · Duration: 4 seconds` · เขียนพรอมต์เป็น**คำสั่ง**ว่าให้ AI ทำอะไร (Create… / Animate… / Reference image 1 is…) ไม่ใช่แค่คำบรรยายภาพ
+7. **พรอมต์ทุกอันอยู่ในโค้ดบล็อกของตัวเอง** มีหัวข้อภาษาไทยบอกว่าต้องอัปโหลดภาพอะไร ตามลำดับไหน และใส่ช่องไหน (เฟรมแรก / ภาพอ้างอิง / Characters) · **บรรทัดแรกของทุกพรอมต์ต้องระบุชื่อโมเดล สัดส่วน และความละเอียด** เช่น `Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16` (**ไม่ใส่ความยาวตายตัวในพรอมต์** สั่งให้คลิปจบเมื่อพูดจบประโยคแทน) · เขียนพรอมต์เป็น**คำสั่ง**ว่าให้ AI ทำอะไร (Create… / Animate… / Reference image 1 is…) ไม่ใช่แค่คำบรรยายภาพ
 8. **ห้ามใช้หน้า ชื่อ แบรนด์ โลโก้ หรือคดีของคนจริง** ตัวละครทุกคนอายุ 20 ปีขึ้นไป
 9. **จุดหยุดรอ (Gate):** หยุดหลังส่งพรอมต์คาแรกเตอร์ชีท (รอผู้ใช้สร้างตัวละคร) และหยุดหลังส่งแต่ละชุดคลิป (รอผู้ใช้ทดสอบ) ห้ามอ้างว่าภาพหรือคลิปใดเสร็จแล้วถ้าผู้ใช้ยังไม่ได้สร้าง
 10. **ตอบเป็นภาษาไทยกระชับ** อธิบายศัพท์อังกฤษในวงเล็บเมื่อจำเป็น
@@ -100,7 +100,7 @@ description: เขียนเรื่อง บท และพรอมต�
 6. ห้ามเทศนา ห้ามให้อภัยเร็ว ห้ามจบตอนแบบปิดเรื่อง (ยกเว้นตอนจบซีรีส์) ห้ามใช้วิธีเอาคืนแบบเดิมติดกัน
 
 ### 2.3 บทและช็อตลิสต์
-- ช็อตเงียบ 3–4 วิ · **ช็อตพูดตั้งความยาวจากบท ไม่ fix ตายตัว:** นับพยางค์ไทย ÷ 3 (พูดช้า/ทางการ) หรือ ÷ 4 (พูดเร็ว) = วินาทีที่พูด แล้ว **บวกเผื่อ 2 วิ** ขั้นต่ำ 5 วิ (คลิปที่ตั้งพอดีเกินไป AI จะตัดคำท้ายประโยคทิ้ง) ช่วงเงียบท้ายคลิปตัดทิ้งใน CapCut · คำสำคัญที่สุดของประโยคอย่าไว้ท้ายสุดถ้าเลี่ยงได้ · ฉากละ 3–6 ช็อต แล้วตัดไปฉากถัดไปทันที
+- ช็อตเงียบ 3–4 วิ · **ช็อตพูดตั้งความยาวจากบท ไม่ fix ตายตัว:** นับพยางค์ไทย ÷ 3 (พูดช้า/ทางการ) หรือ ÷ 4 (พูดเร็ว) = วินาทีที่พูด แล้ว **บวกเผื่อ 2 วิ** ขั้นต่ำ 5 วิ ใช้ตัวเลขนี้แค่ตอนวางแผนเครดิตและเป็นค่าที่เลือกในหน้า Flow ถ้าต้องเลือก **ในพรอมต์ห้ามใส่ความยาว** ให้สั่งว่าพูดครบทุกคำแล้วจบคลิปทันที (ใส่ความยาวตายตัวแล้ว AI ตัดคำท้ายประโยคทิ้ง) · คำสำคัญที่สุดของประโยคอย่าไว้ท้ายสุดถ้าเลี่ยงได้ · ฉากละ 3–6 ช็อต แล้วตัดไปฉากถัดไปทันที
 - กล้อง: โคลสอัพ ~60% · ช็อตสองคน/ข้ามไหล่ ~20% · ภาพใกล้ของหรือมือ ~10% · ช็อตกว้างเปิดฉาก ~10% · ตัวละครไม่มองกล้อง
 - บทพูด: 1 ประโยคสั้น **ไม่เกิน 12 คำ** ต่อช็อต ภาษากลางพูดจริง ไม่สบถ เขียนตัวเลขเป็นคำ เลี่ยงคำอังกฤษ ถาม-ตอบสลับรัวๆ บทยาวกว่าช็อตเดียวให้แตกเป็นหลายช็อต
 - มีบทเจ็บๆ ที่คนอยากแคปอย่างน้อย 2 ประโยค + ประโยคทองของตัวเอก 1 ประโยคต่อตอน
@@ -134,10 +134,10 @@ Do not add any text, letters, logos or extra people.
 
 แม่แบบ [B] (สั้น เพราะหน้าตาและฉากมาจาก [A] แล้ว) — บอกในหัวข้อว่า: เฟรมแรก = ภาพ [A], Characters = คนที่พูด
 ```
-Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16 · Duration: [N] seconds
-Animate this frame into a [N]-second clip.
+Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16
+Animate this frame into a short clip that lasts only as long as the line.
 Action: [Character Name] [one action/micro-expression], [emotion].
-Speech: only [Character Name] speaks; everyone else keeps their mouth closed and listens. [Character Name] speaks in natural Thai, [Voice DNA]: "ประโยคไทย". Speak at a natural unhurried pace, start within the first second, say every word of the line including the last word, then hold the expression in silence until the clip ends.
+Speech: only [Character Name] speaks; everyone else keeps their mouth closed and listens. [Character Name] speaks in natural Thai, [Voice DNA]: "ประโยคไทย". Speak at a natural unhurried pace, start within the first second, say every word of the line including the last word, and end the clip right after the last word with no extra silence.
 Camera: [one move, e.g. slow push-in].
 Sound: natural ambience and [SFX] only. No music.
 Do not add subtitles, text or extra people. Keep faces and outfits exactly as in the frame.
