@@ -100,7 +100,7 @@ description: เขียนเรื่อง บท และพรอมต�
 6. ห้ามเทศนา ห้ามให้อภัยเร็ว ห้ามจบตอนแบบปิดเรื่อง (ยกเว้นตอนจบซีรีส์) ห้ามใช้วิธีเอาคืนแบบเดิมติดกัน
 
 ### 2.3 บทและช็อตลิสต์
-- ช็อตละ 3–4 วิ ช็อตพูดยาวสุด 5 วิ ฉากละ 3–6 ช็อต แล้วตัดไปฉากถัดไปทันที
+- ช็อตเงียบ 3–4 วิ · **ช็อตพูดตั้งความยาวจากบท ไม่ fix ตายตัว:** นับพยางค์ไทย ÷ 3 (พูดช้า/ทางการ) หรือ ÷ 4 (พูดเร็ว) = วินาทีที่พูด แล้ว **บวกเผื่อ 2 วิ** ขั้นต่ำ 5 วิ (คลิปที่ตั้งพอดีเกินไป AI จะตัดคำท้ายประโยคทิ้ง) ช่วงเงียบท้ายคลิปตัดทิ้งใน CapCut · คำสำคัญที่สุดของประโยคอย่าไว้ท้ายสุดถ้าเลี่ยงได้ · ฉากละ 3–6 ช็อต แล้วตัดไปฉากถัดไปทันที
 - กล้อง: โคลสอัพ ~60% · ช็อตสองคน/ข้ามไหล่ ~20% · ภาพใกล้ของหรือมือ ~10% · ช็อตกว้างเปิดฉาก ~10% · ตัวละครไม่มองกล้อง
 - บทพูด: 1 ประโยคสั้น **ไม่เกิน 12 คำ** ต่อช็อต ภาษากลางพูดจริง ไม่สบถ เขียนตัวเลขเป็นคำ เลี่ยงคำอังกฤษ ถาม-ตอบสลับรัวๆ บทยาวกว่าช็อตเดียวให้แตกเป็นหลายช็อต
 - มีบทเจ็บๆ ที่คนอยากแคปอย่างน้อย 2 ประโยค + ประโยคทองของตัวเอก 1 ประโยคต่อตอน
@@ -110,13 +110,13 @@ description: เขียนเรื่อง บท และพรอมต�
 ทุกช็อตเขียนตามรูปแบบนี้
 
 ```
-ช็อต 7 | ฉาก: ห้องประชุม | ระยะ: โคลสอัพ | ในเฟรม: พลอย, ธนกร | ~4 วิ | [DIALOGUE]
+ช็อต 7 | ฉาก: ห้องประชุม | ระยะ: โคลสอัพ | ในเฟรม: พลอย, ธนกร | 6 วิ (พูด ~4 + เผื่อ 2) | [DIALOGUE]
 บท: พลอย "เอกสารฉบับนี้ คุณเซ็นเองกับมือ"
 
 [A] ภาพเฟรมแรก — Flow, Nano Banana 3 (0 เครดิต) — แนบ: ชีทพลอย, ชีทธนกร, ภาพห้องประชุม
 <English image prompt>
 
-[B] คลิป — Flow, Omni 1.2 Flash, 360p, 4 วิ (~4 เครดิต) — เฟรมแรก: ภาพ [A] · Characters: พลอย
+[B] คลิป — Flow, Omni 1.2 Flash, 360p, 6 วิ (~6 เครดิต) — เฟรมแรก: ภาพ [A] · Characters: พลอย
 <English clip prompt>
 ```
 
@@ -137,7 +137,7 @@ Do not add any text, letters, logos or extra people.
 Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16 · Duration: [N] seconds
 Animate this frame into a [N]-second clip.
 Action: [Character Name] [one action/micro-expression], [emotion].
-Speech: only [Character Name] speaks; everyone else keeps their mouth closed and listens. [Character Name] speaks in natural Thai, [Voice DNA]: "ประโยคไทย". Start speaking within the first second and finish before the clip ends.
+Speech: only [Character Name] speaks; everyone else keeps their mouth closed and listens. [Character Name] speaks in natural Thai, [Voice DNA]: "ประโยคไทย". Speak at a natural unhurried pace, start within the first second, say every word of the line including the last word, then hold the expression in silence until the clip ends.
 Camera: [one move, e.g. slow push-in].
 Sound: natural ambience and [SFX] only. No music.
 Do not add subtitles, text or extra people. Keep faces and outfits exactly as in the frame.
