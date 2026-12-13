@@ -25,7 +25,7 @@ description: เขียนเรื่อง บท และพรอมต�
 4. **ล็อกตัวตน** ใช้ Identity Token, การ์ดตัวละคร และ Voice DNA ชุดเดิมทุกช็อต ห้ามเปลี่ยนชุดหรือสถานที่โดยไม่มีเหตุในเรื่อง
 5. **1 ช็อต = 1 คนพูด 1 ประโยค** และกล้องเคลื่อนที่ได้ 1 แบบ ตัวละครทำแอ็กชันหลักได้ 1 อย่าง
 6. **พรอมต์เป็นภาษาอังกฤษ บทพูดในพรอมต์เป็นภาษาไทย** เรียกตัวละครด้วยชื่อเสมอ ห้ามใช้ he / she / they ในบรรทัดแอ็กชัน
-7. **พรอมต์ทุกอันอยู่ในโค้ดบล็อกของตัวเอง** มีหัวข้อภาษาไทยบอกว่าต้องอัปโหลดภาพอะไร ตามลำดับไหน และใส่ช่องไหน (เฟรมแรก / ภาพอ้างอิง / Characters) · **บรรทัดแรกของทุกพรอมต์ต้องระบุชื่อโมเดล สัดส่วน และความละเอียด** เช่น `Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16` (**ไม่ใส่ความยาวตายตัวในพรอมต์** สั่งให้คลิปจบเมื่อพูดจบประโยคแทน) · **ทุกพรอมต์ภาพและคลิปต้องบรรยายฉากหลังเป็นคำในบรรทัด `Setting:` เสมอ** ห้ามพึ่งภาพฉากอย่างเดียว เพราะ Flow จะเอาภาพไปแปะทับตรงๆ ไฟล์ฉากแต่ละไฟล์จึงต้องมีคำบรรยายฉากสำเร็จรูปให้ก๊อปใช้ · เขียนพรอมต์เป็น**คำสั่ง**ว่าให้ AI ทำอะไร (Create… / Animate… / Reference image 1 is…) ไม่ใช่แค่คำบรรยายภาพ
+7. **พรอมต์ทุกอันอยู่ในโค้ดบล็อกของตัวเอง** มีหัวข้อภาษาไทยบอกว่าต้องอัปโหลดภาพอะไร ตามลำดับไหน และใส่ช่องไหน (เฟรมแรก / ภาพอ้างอิง / Characters) · **บรรทัดแรกของทุกพรอมต์ต้องระบุชื่อโมเดล สัดส่วน และความละเอียด** คลิปบอกความยาวด้วย เช่น `Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16 · Duration: 7 seconds` · **ทุกพรอมต์ภาพและคลิปต้องบรรยายฉากหลังเป็นคำในบรรทัด `Setting:` เสมอ** ห้ามพึ่งภาพฉากอย่างเดียว เพราะ Flow จะเอาภาพไปแปะทับตรงๆ ไฟล์ฉากแต่ละไฟล์จึงต้องมีคำบรรยายฉากสำเร็จรูปให้ก๊อปใช้ · เขียนพรอมต์เป็น**คำสั่ง**ว่าให้ AI ทำอะไร (Create… / Animate… / Reference image 1 is…) ไม่ใช่แค่คำบรรยายภาพ
 8. **ห้ามใช้หน้า ชื่อ แบรนด์ โลโก้ หรือคดีของคนจริง** ตัวละครทุกคนอายุ 20 ปีขึ้นไป
 9. **จุดหยุดรอ (Gate):** หยุดหลังส่งพรอมต์คาแรกเตอร์ชีท (รอผู้ใช้สร้างตัวละคร) และหยุดหลังส่งแต่ละชุดคลิป (รอผู้ใช้ทดสอบ) ห้ามอ้างว่าภาพหรือคลิปใดเสร็จแล้วถ้าผู้ใช้ยังไม่ได้สร้าง
 10. **ตอบเป็นภาษาไทยกระชับ** อธิบายศัพท์อังกฤษในวงเล็บเมื่อจำเป็น
@@ -100,7 +100,7 @@ description: เขียนเรื่อง บท และพรอมต�
 6. ห้ามเทศนา ห้ามให้อภัยเร็ว ห้ามจบตอนแบบปิดเรื่อง (ยกเว้นตอนจบซีรีส์) ห้ามใช้วิธีเอาคืนแบบเดิมติดกัน
 
 ### 2.3 บทและช็อตลิสต์
-- ช็อตเงียบ 3–4 วิ · **ช็อตพูดตั้งความยาวจากบท ไม่ fix ตายตัว:** นับพยางค์ไทย ÷ 3 (พูดช้า/ทางการ) หรือ ÷ 4 (พูดเร็ว) = วินาทีที่พูด แล้ว **บวกเผื่อ 2 วิ** ขั้นต่ำ 5 วิ ใช้ตัวเลขนี้แค่ตอนวางแผนเครดิตและเป็นค่าที่เลือกในหน้า Flow ถ้าต้องเลือก **ในพรอมต์ห้ามใส่ความยาว** ให้สั่งว่าพูดครบทุกคำแล้วจบคลิปทันที (ใส่ความยาวตายตัวแล้ว AI ตัดคำท้ายประโยคทิ้ง) · คำสำคัญที่สุดของประโยคอย่าไว้ท้ายสุดถ้าเลี่ยงได้ · ฉากละ 3–6 ช็อต แล้วตัดไปฉากถัดไปทันที
+- ช็อตเงียบ 3–4 วิ · **ช็อตพูดตั้งความยาวจากบท ไม่ fix ตายตัว:** นับพยางค์ไทย ÷ 3 (พูดช้า/ทางการ) หรือ ÷ 4 (พูดเร็ว) = วินาทีที่พูด แล้ว **บวกเผื่อ 2–3 วิ** ขั้นต่ำ 5 วิ ใส่ตัวเลขนี้เป็น Duration ในพรอมต์และในหน้า Flow (ตั้งพอดีเกินไป AI จะตัดคำท้ายประโยคทิ้ง และการเจนซ่อมเสียเครดิตมากกว่าการเผื่อ) ท้ายคลิปให้ตัวละครค้างสีหน้าไว้ แล้วตัดช่วงเงียบทิ้งใน CapCut · ไม่ต้องเขียนกำกับว่า "พูดให้ครบทุกคำ" · คำสำคัญที่สุดของประโยคอย่าไว้ท้ายสุดถ้าเลี่ยงได้ · ฉากละ 3–6 ช็อต แล้วตัดไปฉากถัดไปทันที
 - กล้อง: โคลสอัพ ~60% · ช็อตสองคน/ข้ามไหล่ ~20% · ภาพใกล้ของหรือมือ ~10% · ช็อตกว้างเปิดฉาก ~10% · ตัวละครไม่มองกล้อง
 - บทพูด: 1 ประโยคสั้น **ไม่เกิน 12 คำ** ต่อช็อต ภาษากลางพูดจริง ไม่สบถ เขียนตัวเลขเป็นคำ เลี่ยงคำอังกฤษ ถาม-ตอบสลับรัวๆ บทยาวกว่าช็อตเดียวให้แตกเป็นหลายช็อต
 - มีบทเจ็บๆ ที่คนอยากแคปอย่างน้อย 2 ประโยค + ประโยคทองของตัวเอก 1 ประโยคต่อตอน
@@ -133,16 +133,51 @@ Look: [lighting direction], cinematic 35mm lens, shallow depth of field, natural
 Do not add any text, letters, logos or extra people.
 ```
 
-แม่แบบ [B] (สั้น เพราะหน้าตาและฉากมาจาก [A] แล้ว) — บอกในหัวข้อว่า: เฟรมแรก = ภาพ [A], Characters = คนที่พูด
+แม่แบบ [B] (แบ่งหัวข้อตาม Master Prompt) — บอกในหัวข้อว่า: เฟรมแรก = ภาพ [A], Characters = ตัวละครในเฟรม
 ```
-Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16
-Animate this frame into a short clip that lasts only as long as the line.
-Setting: [คำบรรยายฉากชุดเดียวกับใน [A]]
-Action: [Character Name] [one action/micro-expression], [emotion].
-Speech: only [Character Name] speaks; everyone else keeps their mouth closed and listens. [Character Name] speaks in natural Thai, [Voice DNA]: "ประโยคไทย". Speak at a natural unhurried pace, start within the first second, say every word of the line including the last word, and end the clip right after the last word with no extra silence.
-Camera: [one move, e.g. slow push-in].
-Sound: natural ambience and [SFX] only. No music.
-Do not add subtitles, text or extra people. Keep faces and outfits exactly as in the frame.
+Model: Omni 1.2 Flash · Resolution: 360p · Aspect ratio: 9:16 · Duration: [N] seconds
+EPISODE [EP] · SCENE [N]
+Animate the provided first frame into a [N]-second clip.
+
+CHARACTERS
+- [Character Name]: [Identity Token + ชุด + สีหน้าหลัก]
+Use the provided character reference to preserve exact facial identity, hairstyle, clothing and body proportions.
+
+LOCATION
+[คำบรรยายฉากจากไฟล์ฉาก: ห้อง เฟอร์นิเจอร์ ผนัง หน้าต่าง ทิศแสง โทนสี ระยะชัดลึก ช่วงเวลา] The room is a real three-dimensional space, not a flat picture.
+
+SPEAKER
+[Character Name / NONE]
+
+SPEAKER LOCK
+ONLY [Character Name] SPEAKS. Only [Character Name]'s lips move during the dialogue. All other characters keep their mouths closed. No other voice.
+(ถ้า NONE: NO CHARACTER SPEAKS. All characters keep their mouths closed.)
+
+STARTING CONTINUITY
+[ท่า ตำแหน่ง สายตา อารมณ์ ที่รับมาจาก END FRAME ของช็อตก่อน]
+
+ACTION
+Beginning: [Character Name] [แอ็กชันรับต่อ]
+Middle: [Character Name] speaks naturally in Thai: "ประโยคไทย". ONLY [Character Name]'s lips move.
+End: after the last word, [Character Name] [ปฏิกิริยา/ค้างสีหน้า] until the clip ends.
+
+DIALOGUE
+"ประโยคไทย" / NONE
+
+PERFORMANCE
+[Voice DNA] [สีหน้า สายตา การหายใจ จังหวะหยุด subtext] Restrained, realistic acting, not theatrical.
+
+CAMERA
+[ระยะภาพ มุม การเคลื่อนกล้อง 1 แบบ โฟกัส] Face centered, clear of the top 15% and bottom 25% of the frame.
+
+AUDIO
+[เสียงบรรยากาศ + SFX] Natural voice. No music, no narrator.
+
+END FRAME
+[ท่า สายตา สีหน้า ตำแหน่งกล้องตอนจบ ใช้เป็นจุดเริ่มของช็อตถัดไป]
+
+NEGATIVE CONSTRAINTS
+No subtitles, captions, on-screen text or watermark. No cut-off or rushed dialogue. No robotic cadence. No extra speaker or extra people. No face, hairstyle or costume change. No pasted or flat background. No logos, emblems or flags.
 ```
 
 - ช็อตเงียบ: ไม่มีบท ใส่ `No dialogue.` และเสียงบรรยากาศแทน
