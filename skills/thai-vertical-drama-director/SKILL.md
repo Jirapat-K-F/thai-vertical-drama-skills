@@ -190,7 +190,7 @@ description: เขียนเรื่อง บท และพรอมต�
 - ชุดตามบุคลิก ฐานะ อาชีพ ทรงผมหลากหลาย ฉากเปลี่ยนลุคตอนพลิกชีวิตใช้เป็นฉากสะใจได้
 - ห้ามโป๊ เปลือย ผ้าโปร่ง ท่ายั่วยวน มุมกล้องจับสัดส่วน
 - **พรอมต์คาแรกเตอร์ชีท** (แนวนอน 16:9 ตัวละครคนเดียวหลายมุมในภาพเดียว):
-  `Character reference sheet, 16:9, one person only: [Identity Token], [age] years old Thai [man/woman], [Face DNA details], [signature outfit]. Views: front, three-quarter, side profile, full body, and a face close-up. Plain white background, even soft studio light, realistic photo, natural skin texture with visible pores, subtle facial asymmetry, no retouching, no airbrushed or plastic skin. No text, no labels.`
+  `Character reference sheet, 16:9, one person only: [Identity Token], [age] years old Thai [man/woman], [Face DNA details], [signature outfit]. Views: front, three-quarter, side profile, full body, and a face close-up, each in its own separate evenly spaced panel with clear white gaps between them, no overlapping figures. Plain white background, even soft studio light, realistic photo, natural skin texture with visible pores, subtle facial asymmetry, no retouching, no airbrushed or plastic skin. No text, no labels.`
 
 ## โหมด D: กติกาศาลไทย
 - ศาลไทย **ไม่มีลูกขุน ไม่มีค้อนไม้** ห้องพิจารณามีบัลลังก์ผู้พิพากษา โต๊ะทนายโจทก์และจำเลย คอกพยาน ใส่ในพรอมต์ว่า `Thai courtroom, no jury, no gavel`
