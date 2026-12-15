@@ -180,6 +180,7 @@ NEGATIVE CONSTRAINTS
 No subtitles, captions, on-screen text or watermark. No cut-off or rushed dialogue. No robotic cadence. No extra speaker or extra people. No face, hairstyle or costume change. No pasted or flat background. No logos, emblems or flags.
 ```
 
+- **ท่าที่ขยับเยอะ (หันหัว/หมุนตัว/ลุก/เดินเข้าเฟรม):** AI มักขยับแค่ตาจากภาพเดียว ให้สร้างภาพเฟรมจบด้วย Nano Banana (แนบเฟรมเริ่ม + ชีท สั่ง "same moment one second later, change only the pose") แล้วใช้โหมดเชื่อมสองเฟรมของ Omni ในพรอมต์บอกว่าท่านั้นคือ main action ต้องเห็นชัด และใส่ใน NEGATIVE ว่า No eyes-only movement
 - ช็อตเงียบ: ไม่มีบท ใส่ `No dialogue.` และเสียงบรรยากาศแทน
 - ช็อตกว้างหรือหันหลัง: ห้าม lip-sync ใช้ `Off-screen voice says in natural Thai: "..."` หรือไม่มีบท
 - ช็อตต่อเนื่องกัน: เขียนหัวข้อว่า "ใช้เฟรมสุดท้ายของคลิปก่อนหน้า" แทนการทำ [A] ใหม่
